@@ -49,7 +49,7 @@
       <p class="lede">A real person replies the same business day, usually much faster.</p>
 
       <!-- Form provider: placeholder. Wire the real endpoint in site.js sendToProvider(). -->
-      <form class="form" action="#" method="post" data-provider="tbd" data-event="offer_request" data-thanks="offer-thanks" data-track-fields="gpus,layout,term,start_date" novalidate>
+      <form class="form" action="#" method="post" data-provider="email" data-event="offer_request" data-thanks="offer-thanks" data-track-fields="gpus,layout,term,start_date" novalidate>
         <div class="field-row">
           <div class="field">
             <label for="o-name">Name <span class="req">(required)</span></label>
@@ -109,8 +109,8 @@
         <p class="form-note">We use your details only to reply to this request. See our <a href="privacy.html">privacy policy</a>.</p>
       </form>
       <div id="offer-thanks" class="thanks" tabindex="-1" role="status" hidden>
-        <h2 style="font-size:1.3rem">Thanks. We have your request.</h2>
-        <p>We'll reply the same business day, usually much faster, with an offer for your setup.</p>
+        <h2 style="font-size:1.3rem">One last step: press send.</h2>
+        <p>Your email app should have opened with your request already filled in. Send it and we'll reply the same business day, usually much faster, with an offer for your setup. If nothing opened, email us at <a href="mailto:hello@computespindle.com">hello@computespindle.com</a>.</p>
         <a class="btn btn-secondary" href="guide.html" data-track="offer_thanks_guide">Get the free A100 LLM guide</a>
       </div>
     </div>
@@ -125,7 +125,7 @@
         <li>What you want set up for you: model, app or Docker image</li>
       </ol>
       <div class="mailbox">
-        <span class="addr" id="contact-email">[contact email]</span>
+        <span class="addr" id="contact-email">hello@computespindle.com</span>
         <button type="button" class="btn btn-secondary btn-sm" data-copy-target="contact-email" data-track="contact_copy_email">Copy email</button>
       </div>
       <p class="small muted" style="margin-top:16px">Already a customer? Use your direct line to the owner by text, call or Telegram.</p>
@@ -141,7 +141,7 @@
       <address>
         Compute Spindle LLC<br>
         New York, US<br>
-        <span class="mono">[contact email]</span>
+        <a class="mono" href="mailto:hello@computespindle.com">hello@computespindle.com</a>
       </address>
     </div>
     <nav aria-label="Company">

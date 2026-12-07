@@ -60,7 +60,7 @@
 
     <div>
       <!-- Form provider: MailerLite (placeholder). Wire the real endpoint in site.js sendToProvider(). -->
-      <form class="form" action="#" method="post" data-provider="mailerlite" data-event="lead_magnet_signup" data-thanks="guide-thanks" data-track-fields="role,company" novalidate>
+      <form class="form" action="#" method="post" data-provider="email" data-event="lead_magnet_signup" data-thanks="guide-thanks" data-track-fields="role,company" novalidate>
         <h2 style="font-size:1.3rem">Get the free guide</h2>
         <div class="field">
           <label for="g-name">Name <span class="req">(required)</span></label>
@@ -95,8 +95,8 @@
         <p class="form-note">We'll email you the report and occasional updates from Compute Spindle. Unsubscribe any time. See our <a href="privacy.html">privacy policy</a>.</p>
       </form>
       <div id="guide-thanks" class="thanks" tabindex="-1" role="status" hidden>
-        <h2 style="font-size:1.3rem">Thanks. The guide is on its way.</h2>
-        <p>Check your inbox in a few minutes. If you don't see it, look in spam or promotions.</p>
+        <h2 style="font-size:1.3rem">One last step: press send.</h2>
+        <p>Your email app should have opened with a short request already filled in. Send it and we'll email the guide straight back. If nothing opened, email us at <a href="mailto:hello@computespindle.com">hello@computespindle.com</a>.</p>
         <p>Want to try a model on a real A100? Your first month is $349 per GPU, with free setup.</p>
         <a class="btn btn-secondary" href="contact.html" data-track="guide_thanks_request_offer">Request an offer</a>
       </div>
@@ -112,7 +112,7 @@
       <address>
         Compute Spindle LLC<br>
         New York, US<br>
-        <span class="mono">[contact email]</span>
+        <a class="mono" href="mailto:hello@computespindle.com">hello@computespindle.com</a>
       </address>
     </div>
     <nav aria-label="Company">

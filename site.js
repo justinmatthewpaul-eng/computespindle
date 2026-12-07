@@ -72,14 +72,30 @@
     /* ---- Form stubs ----
      * <form data-event="..." data-provider="..." data-thanks="id" data-track-fields="a,b">
      * Only fields listed in data-track-fields go to analytics (never name/email).
-     * TODO at launch: send the full FormData to the chosen provider (MailerLite for
-     * the guide; form backend or email for offers) inside sendToProvider().
+     * Forms hand off to a prefilled email (see sendToProvider). To move to a
+     * silent background submit, point sendToProvider at an activated form
+     * backend and keep the email path as the fallback.
      */
     function sendToProvider(form, data) {
-      /* Placeholder. Example for later:
-       * return fetch(PROVIDER_ENDPOINT, { method: 'POST', body: data });
-       */
-      return Promise.resolve({ ok: true, provider: form.getAttribute('data-provider') });
+      /* Delivers by handing the visitor a prefilled email to hello@computespindle.com.
+         No third-party form service and no account needed, and it never
+         reports success for something that was not actually sent. Swap this
+         for a POST to a form backend when one is activated. */
+      var ev = form.getAttribute('data-event');
+      var subject = ev === 'lead_magnet_signup'
+        ? 'Please send me the free A100 LLM guide'
+        : 'Request an offer';
+      var lines = [];
+      data.forEach(function (value, key) {
+        if (key === 'website') { return; }   /* honeypot */
+        value = String(value).trim();
+        if (value) { lines.push(key.replace(/_/g, ' ') + ': ' + value); }
+      });
+      var body = lines.join('\n') + '\n\nSent from ' + window.location.href;
+      window.location.href = 'mailto:hello@computespindle.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+      return Promise.resolve({ ok: true, provider: 'email' });
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('form[data-event]'), function (form) {
