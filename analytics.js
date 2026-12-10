@@ -1,14 +1,15 @@
 /* Compute Spindle - analytics.
  * One file for all tracking. Loaded in <head> on every page.
  *
- * TO GO LIVE: replace POSTHOG_KEY below with the real project key
- * (PostHog > Project settings > Project API key). While the key is the
- * placeholder, nothing is sent: events are logged to the console instead.
+ * POSTHOG_KEY is the live Compute Spindle project key (PostHog US region,
+ * project 807807, organization "Compute Spindle"). It is a public write-only
+ * key: it is meant to ship in client-side code. If it is ever set back to
+ * phc_REPLACE_ME, nothing is sent and events only go to the console.
  */
 (function () {
   'use strict';
 
-  var POSTHOG_KEY = 'phc_REPLACE_ME';
+  var POSTHOG_KEY = 'phc_oaNtnMWZvCJPeM2ZTAQWizmU27kU8ZSHmL52Tthkh9DC';
   var POSTHOG_HOST = 'https://us.i.posthog.com';
   var LIVE = POSTHOG_KEY !== 'phc_REPLACE_ME';
 
