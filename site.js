@@ -83,7 +83,7 @@
          for a POST to a form backend when one is activated. */
       var ev = form.getAttribute('data-event');
       var subject = ev === 'lead_magnet_signup'
-        ? 'Please send me the free A100 LLM guide'
+        ? 'Please send me the free LLM guide'
         : 'Request an offer';
       var lines = [];
       data.forEach(function (value, key) {

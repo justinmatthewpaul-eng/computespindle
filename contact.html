@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request an offer | Compute Spindle</title>
-<meta name="description" content="Request an offer for dedicated NVIDIA A100 40GB GPUs: tell us how many GPUs, your term and start date, and what to set up. A real person replies the same business day.">
+<meta name="description" content="Request an offer for dedicated NVIDIA GPUs: tell us how many GPUs, which card class, your term and start date, and what to set up. A real person replies the same business day.">
 <!-- PRE-LAUNCH: remove this noindex line when the site goes live -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#003366">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Compute Spindle">
 <meta property="og:title" content="Request an offer | Compute Spindle">
-<meta property="og:description" content="Request an offer for dedicated NVIDIA A100 40GB GPUs: tell us how many GPUs, your term and start date, and what to set up. A real person replies the same business day.">
+<meta property="og:description" content="Request an offer for dedicated NVIDIA GPUs: tell us how many GPUs, which card class, your term and start date, and what to set up. A real person replies the same business day.">
 <!-- og:url assumes computespindle.com; update if the domain changes. Add og:image (1200x630 PNG) at launch. -->
 <meta property="og:url" content="https://computespindle.com/contact.html">
 <meta name="twitter:card" content="summary">
@@ -49,7 +49,7 @@
       <p class="lede">A real person replies the same business day, usually much faster.</p>
 
       <!-- Form provider: placeholder. Wire the real endpoint in site.js sendToProvider(). -->
-      <form class="form" action="#" method="post" data-provider="email" data-event="offer_request" data-thanks="offer-thanks" data-track-fields="gpus,layout,term,start_date" novalidate>
+      <form class="form" action="#" method="post" data-provider="email" data-event="offer_request" data-thanks="offer-thanks" data-track-fields="gpus,card_class,layout,term,start_date" novalidate>
         <div class="field-row">
           <div class="field">
             <label for="o-name">Name <span class="req">(required)</span></label>
@@ -68,13 +68,21 @@
           <div class="field">
             <label for="o-gpus">GPUs needed <span class="req">(required)</span></label>
             <input id="o-gpus" name="gpus" type="number" min="1" max="99" step="1" inputmode="numeric" required>
-            <span class="hint">5 available now, more coming</span>
+            <span class="hint">One card or a whole server &#8212; no minimum</span>
           </div>
           <div class="field">
             <label for="o-start">Start date</label>
             <input id="o-start" name="start_date" type="date">
           </div>
         </div>
+        <fieldset>
+          <legend>Card class</legend>
+          <div class="choices">
+            <label><input type="radio" name="card_class" value="24gb"> 24 GB class (RTX 4090 and similar)</label>
+            <label><input type="radio" name="card_class" value="40gb"> 40 GB class (A100 and similar)</label>
+            <label><input type="radio" name="card_class" value="not_sure" checked> Not sure &#8212; advise me</label>
+          </div>
+        </fieldset>
         <fieldset>
           <legend>Layout</legend>
           <div class="choices">
@@ -111,7 +119,7 @@
       <div id="offer-thanks" class="thanks" tabindex="-1" role="status" hidden>
         <h2 style="font-size:1.3rem">One last step: press send.</h2>
         <p>Your email app should have opened with your request already filled in. Send it and we'll reply the same business day, usually much faster, with an offer for your setup. If nothing opened, email us at <a href="mailto:hello@computespindle.com">hello@computespindle.com</a>.</p>
-        <a class="btn btn-secondary" href="guide.html" data-track="offer_thanks_guide">Get the free A100 LLM guide</a>
+        <a class="btn btn-secondary" href="guide.html" data-track="offer_thanks_guide">Get the free LLM guide</a>
       </div>
     </div>
 
@@ -137,7 +145,7 @@
   <div class="container footer-grid">
     <div>
       <a class="brand" href="index.html" aria-label="Compute Spindle home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><line x1="16" y1="2" x2="16" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 6.5C23 9.8 23 22.2 16 25.5C9 22.2 9 9.8 16 6.5Z" fill="currentColor"/><path d="M11.3 12.8L20.7 10.8M10.5 16.9L21.5 14.9M11.3 21L20.7 19" stroke="#6699CC" stroke-width="1.8" stroke-linecap="round"/><path d="M20.7 19C25 19.4 27.5 23 29.5 27.5" fill="none" stroke="#6699CC" stroke-width="1.8" stroke-linecap="round"/></svg><span class="wordmark"><b>Compute</b> <span>Spindle</span></span></a>
-      <p>Dedicated NVIDIA A100 40GB GPUs, rented by the month from New York.</p>
+      <p>Dedicated NVIDIA GPUs, rented by the month from New York.</p>
       <address>
         Compute Spindle LLC<br>
         New York, US<br>
@@ -157,7 +165,7 @@
       <h2>Get started</h2>
       <ul>
         <li><a href="contact.html" data-track="footer_request_offer">Request an offer</a></li>
-        <li><a href="guide.html" data-track="footer_guide">Free A100 LLM guide</a></li>
+        <li><a href="guide.html" data-track="footer_guide">Free LLM guide</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="terms.html">Terms</a></li>
       </ul>
