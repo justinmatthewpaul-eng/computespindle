@@ -123,6 +123,14 @@
 
         sendToProvider(form, data).then(function () {
           track(form.getAttribute('data-event'), props);
+          /* Google Ads conversion: a quote request is the action we pay for */
+          if (form.getAttribute('data-event') === 'offer_request' && typeof window.gtag === 'function') {
+            window.gtag('event', 'conversion', {
+              send_to: 'AW-18633031815/Q3fsCJafy8wdEIeB9rRF',
+              value: 1.0,
+              currency: 'USD'
+            });
+          }
           var thanks = document.getElementById(form.getAttribute('data-thanks'));
           if (thanks) {
             form.hidden = true;
