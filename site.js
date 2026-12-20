@@ -76,26 +76,52 @@
      * silent background submit, point sendToProvider at an activated form
      * backend and keep the email path as the fallback.
      */
+    var ENQUIRY_ENDPOINT = 'https://trial.computespindle.com/enquiry';
+
     function sendToProvider(form, data) {
-      /* Delivers by handing the visitor a prefilled email to hello@computespindle.com.
-         No third-party form service and no account needed, and it never
-         reports success for something that was not actually sent. Swap this
-         for a POST to a form backend when one is activated. */
+      /* Posts the enquiry to our own endpoint, which stores it, emails
+         hello@computespindle.com and pings the ops channel. A visitor whose
+         browser blocks the request still gets the old prefilled-email path, so
+         nothing is ever reported as sent when it was not. */
       var ev = form.getAttribute('data-event');
-      var subject = ev === 'lead_magnet_signup'
-        ? 'Please send me the free LLM guide'
-        : 'Request an offer';
-      var lines = [];
+
+      function byEmail() {
+        var subject = ev === 'lead_magnet_signup'
+          ? 'Please send me the free LLM guide'
+          : 'Request an offer';
+        var lines = [];
+        data.forEach(function (value, key) {
+          if (key === 'website') { return; }   /* honeypot */
+          value = String(value).trim();
+          if (value) { lines.push(key.replace(/_/g, ' ') + ': ' + value); }
+        });
+        var body = lines.join('\n') + '\n\nSent from ' + window.location.href;
+        window.location.href = 'mailto:hello@computespindle.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+        return { ok: true, provider: 'email' };
+      }
+
+      if (!window.fetch || !window.URLSearchParams) {
+        return Promise.resolve(byEmail());
+      }
+      var payload = new URLSearchParams();
+      payload.append('event', ev || 'offer_request');
       data.forEach(function (value, key) {
-        if (key === 'website') { return; }   /* honeypot */
         value = String(value).trim();
-        if (value) { lines.push(key.replace(/_/g, ' ') + ': ' + value); }
+        if (value) { payload.append(key, value); }
       });
-      var body = lines.join('\n') + '\n\nSent from ' + window.location.href;
-      window.location.href = 'mailto:hello@computespindle.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-      return Promise.resolve({ ok: true, provider: 'email' });
+      return fetch(ENQUIRY_ENDPOINT, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString()
+      }).then(function (res) {
+        if (!res.ok) { throw new Error('http ' + res.status); }
+        return { ok: true, provider: 'form' };
+      }).catch(function () {
+        return byEmail();
+      });
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('form[data-event]'), function (form) {
@@ -121,7 +147,7 @@
         var btn = form.querySelector('[type="submit"]');
         if (btn) { btn.disabled = true; }
 
-        sendToProvider(form, data).then(function () {
+        sendToProvider(form, data).then(function (res) {
           track(form.getAttribute('data-event'), props);
           /* Google Ads conversion: a quote request is the action we pay for */
           if (form.getAttribute('data-event') === 'offer_request' && typeof window.gtag === 'function') {
@@ -133,6 +159,13 @@
           }
           var thanks = document.getElementById(form.getAttribute('data-thanks'));
           if (thanks) {
+            /* Two truths, one block: say "we have it" only when our endpoint
+               took it, and "press send" when the mail app had to be used. */
+            var byForm = !res || res.provider !== 'email';
+            var got = thanks.querySelector('[data-thanks-form]');
+            var mailed = thanks.querySelector('[data-thanks-email]');
+            if (got) { got.hidden = !byForm; }
+            if (mailed) { mailed.hidden = byForm; }
             form.hidden = true;
             thanks.hidden = false;
             thanks.focus();
