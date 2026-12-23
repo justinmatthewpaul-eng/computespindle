@@ -69,6 +69,44 @@
       });
     });
 
+    /* ---- Prefill the offer form from the URL ----
+     * A link like contact.html?gpus=4&class=40gb&term=monthly now fills the
+     * form instead of dropping the params, so a visitor who just read a price
+     * tier or clicked an ad does not retype it. Only known values are applied.
+     */
+    function prefillFromQuery(form) {
+      var q;
+      try { q = new URLSearchParams(window.location.search); } catch (err) { return; }
+      if (!q || q.toString() === '') { return; }
+      var gpus = (q.get('gpus') || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
+      var n = parseInt(gpus, 10);
+      if (n >= 1 && n <= 99) {
+        var g = form.querySelector('[name="gpus"]');
+        if (g) { g.value = String(n); }
+      }
+      var cls = (q.get('class') || q.get('card_class') || '').toLowerCase();
+      if (cls === '24gb' || cls === '40gb' || cls === 'not_sure') {
+        var c = form.querySelector('[name="card_class"][value="' + cls + '"]');
+        if (c) { c.checked = true; }
+      }
+      var lay = (q.get('layout') || '').toLowerCase();
+      if (lay === 'one_server' || lay === 'spread_out' || lay === 'no_preference') {
+        var l = form.querySelector('[name="layout"][value="' + lay + '"]');
+        if (l) { l.checked = true; }
+      }
+      var term = (q.get('term') || '').toLowerCase();
+      if (term === 'monthly' || term === '90_day' || term === 'on_demand') {
+        var t = form.querySelector('[name="term"][value="' + term + '"]');
+        if (t) { t.checked = true; }
+      }
+      var start = (q.get('start_date') || q.get('start') || '');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+        var s = form.querySelector('[name="start_date"]');
+        if (s) { s.value = start; }
+      }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('form.form'), prefillFromQuery);
+
     /* ---- Form stubs ----
      * <form data-event="..." data-provider="..." data-thanks="id" data-track-fields="a,b">
      * Only fields listed in data-track-fields go to analytics (never name/email).
