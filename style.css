@@ -70,6 +70,11 @@ a:hover { color: var(--accent-ink); }
   .site-nav ul a { display: block; padding: 12px 4px; border-bottom: 1px solid var(--line); }
   .site-nav ul a[aria-current="page"] { border-bottom-color: var(--line); border-left: 3px solid var(--navy); padding-left: 10px; }
   .header-inner { position: relative; }
+  /* Phone: keep the 'Request an offer' button beside the Menu button instead of hiding it inside the collapsing nav (f-20270102T054005). The link list still opens on the Menu tap; only .no-js keeps the old always-open nav. */
+  html:not(.no-js) .site-nav { display: flex; position: static; background: none; box-shadow: none; border: 0; padding: 0; gap: 8px; }
+  html:not(.no-js) .site-nav ul { display: none; }
+  html:not(.no-js) .site-nav.open ul { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 16px 20px; box-shadow: 0 8px 16px rgba(0, 38, 77, .08); z-index: 20; }
+  html:not(.no-js) .nav-toggle { order: 3; }
 }
 
 /* ---------- Buttons ---------- */
